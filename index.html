@@ -1,127 +1,673 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Feedback - Sua Bike Store</title>
-    <style>
-        :root {
-            --verde: #009B3A;
-            --amarelo: #FEDF00;
-            --azul: #002776;
-            --branco: #FFFFFF;
-        }
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Pesquisa de Satisfação — Cambi</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,600;0,900;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --sage:       #b5c9b7;
+    --sage-light: #deeadf;
+    --blush:      #f2d4cc;
+    --blush-deep: #e8bfb3;
+    --cream:      #faf6f0;
+    --sky:        #cddee8;
+    --sky-deep:   #a9c8d8;
+    --yellow:     #f0e6b2;
+    --charcoal:   #2e2e2e;
+    --mid:        #6b7a6b;
+    --radius:     18px;
+    --shadow:     0 8px 32px rgba(80,110,80,.10);
+  }
 
-        body {
-            font-family: 'Segoe UI', sans-serif;
-            background-color: #f4f4f4;
-            display: flex;
-            justify-content: center;
-            padding: 20px;
-        }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-        .form-container {
-            background: var(--branco);
-            padding: 30px;
-            border-radius: 15px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-            max-width: 500px;
-            width: 100%;
-            border-top: 8px solid var(--verde);
-        }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--charcoal);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
 
-        h2 { color: var(--azul); text-align: center; }
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, var(--sage-light) 0%, var(--sky) 60%, var(--blush) 100%);
+    padding: 48px 24px 64px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 70% 30%, rgba(255,255,255,.35) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .logo-lockup {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  .logo-icon {
+    width: 52px; height: 52px;
+    background: white;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 16px rgba(0,0,0,.12);
+    font-size: 26px;
+  }
+  .logo-text {
+    font-family: 'Fraunces', serif;
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: var(--charcoal);
+    letter-spacing: -1px;
+  }
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(1.6rem, 5vw, 2.8rem);
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--charcoal);
+    margin-bottom: 10px;
+  }
+  .hero p {
+    font-size: .95rem;
+    color: var(--mid);
+    max-width: 420px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
 
-        .image-placeholder {
-            width: 100%;
-            height: 150px;
-            background: #ddd;
-            margin-bottom: 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 8px;
-            color: #666;
-        }
+  /* ── APP SCREENSHOTS ── */
+  .screenshots-row {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 16px;
+    padding: 36px 24px 0;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+  .phone-frame {
+    flex-shrink: 0;
+    width: 130px;
+    height: 230px;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 12px 40px rgba(0,0,0,.15);
+    position: relative;
+    border: 3px solid white;
+    transition: transform .3s ease;
+  }
+  .phone-frame:hover { transform: translateY(-6px) scale(1.03); }
+  .phone-frame.center { transform: scale(1.12); z-index: 2; }
+  .phone-frame.center:hover { transform: scale(1.15) translateY(-6px); }
 
-        .rating-group {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            margin-top: 20px;
-        }
+  /* Simulated app screens using CSS art */
+  .screen { width:100%; height:100%; display:flex; flex-direction:column; }
 
-        .rating-option {
-            display: flex;
-            align-items: center;
-            padding: 12px;
-            border: 2px solid #eee;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: 0.3s;
-        }
+  /* Screen 1 — Home / catálogo */
+  .s1 { background: #f7f3ee; }
+  .s1 .appbar  { background: var(--sage); height: 36px; display:flex; align-items:center; padding: 0 10px; gap:6px; }
+  .s1 .appbar span { width:18px;height:18px;border-radius:50%;background:white;opacity:.8;font-size:9px;display:flex;align-items:center;justify-content:center;color:var(--sage); }
+  .s1 .appbar strong { font-size:10px;color:white;font-weight:600;margin-left:2px; }
+  .s1 .hero-img { height:72px; background: linear-gradient(135deg,var(--sage-light),var(--sky)); display:flex;align-items:center;justify-content:center;font-size:32px; }
+  .s1 .tag { font-size:7px;background:var(--blush);color:var(--charcoal);padding:2px 6px;border-radius:20px;margin:6px 10px 2px;width:fit-content; }
+  .s1 .title { font-size:9px;font-weight:600;padding:0 10px 4px;color:var(--charcoal); }
+  .s1 .cards { display:flex;gap:5px;padding:0 10px; }
+  .s1 .card { flex:1;border-radius:8px;overflow:hidden;background:white;box-shadow:0 2px 6px rgba(0,0,0,.08); }
+  .s1 .card-img { height:36px;background:var(--sky);display:flex;align-items:center;justify-content:center;font-size:16px; }
+  .s1 .card-info { padding:3px 4px; }
+  .s1 .card-info p { font-size:6px;font-weight:600;color:var(--charcoal); }
+  .s1 .card-info small { font-size:6px;color:var(--mid); }
+  .s1 .nav { margin-top:auto;background:white;height:28px;display:flex;align-items:center;justify-content:space-around;border-top:1px solid #eee; }
+  .s1 .nav span { font-size:12px;opacity:.5; }
+  .s1 .nav span.active { opacity:1; }
 
-        .rating-option:hover { background-color: #f9f9f9; border-color: var(--verde); }
+  /* Screen 2 — Produto */
+  .s2 { background: white; }
+  .s2 .prod-img { height:90px;background:linear-gradient(160deg,var(--yellow),var(--blush));display:flex;align-items:center;justify-content:center;font-size:42px; }
+  .s2 .back { position:absolute;top:8px;left:8px;width:18px;height:18px;background:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;box-shadow:0 1px 4px rgba(0,0,0,.15); }
+  .s2 .info { padding:10px; }
+  .s2 .badge { font-size:7px;background:var(--sage-light);color:var(--mid);padding:2px 6px;border-radius:20px;width:fit-content;margin-bottom:4px; }
+  .s2 .pname { font-size:10px;font-weight:700;color:var(--charcoal);margin-bottom:2px; }
+  .s2 .price { font-size:13px;font-weight:800;color:var(--charcoal);margin-bottom:6px; }
+  .s2 .desc { font-size:6px;color:var(--mid);line-height:1.5;margin-bottom:8px; }
+  .s2 .btn-add { background:var(--sage);color:white;border:none;border-radius:8px;font-size:8px;font-weight:600;padding:6px 0;width:100%;cursor:pointer;text-align:center; }
+  .s2 .stars { font-size:9px;margin-bottom:4px; }
 
-        .rating-option input { margin-right: 15px; }
+  /* Screen 3 — Carrinho */
+  .s3 { background:#f7f3ee; }
+  .s3 .bar { background:var(--blush-deep);height:36px;display:flex;align-items:center;padding:0 10px; }
+  .s3 .bar strong { font-size:10px;font-weight:700;color:var(--charcoal); }
+  .s3 .items { padding:8px; display:flex;flex-direction:column;gap:6px; }
+  .s3 .item { background:white;border-radius:10px;display:flex;gap:6px;align-items:center;padding:6px;box-shadow:0 2px 6px rgba(0,0,0,.06); }
+  .s3 .item-img { width:30px;height:30px;border-radius:7px;background:var(--sky);display:flex;align-items:center;justify-content:center;font-size:14px; }
+  .s3 .item-name { font-size:7px;font-weight:600;color:var(--charcoal); }
+  .s3 .item-price { font-size:7px;color:var(--mid); }
+  .s3 .qty { margin-left:auto;background:var(--sage-light);border-radius:5px;padding:2px 5px;font-size:7px;color:var(--mid); }
+  .s3 .total { margin:0 8px;background:white;border-radius:10px;padding:8px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 6px rgba(0,0,0,.06); }
+  .s3 .total small { font-size:7px;color:var(--mid); }
+  .s3 .total strong { font-size:11px;font-weight:800;color:var(--charcoal); }
+  .s3 .btn-checkout { margin:8px;background:var(--charcoal);color:white;border-radius:9px;font-size:8px;font-weight:600;padding:8px;text-align:center; }
 
-        .rating-option span { font-size: 1.2rem; margin-right: 10px; }
+  /* ── FORM WRAPPER ── */
+  .form-wrapper {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+  }
 
-        button {
-            width: 100%;
-            padding: 15px;
-            background-color: var(--verde);
-            color: white;
-            border: none;
-            border-radius: 8px;
-            font-weight: bold;
-            cursor: pointer;
-            margin-top: 20px;
-        }
+  .section-label {
+    font-size: .72rem;
+    font-weight: 500;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 32px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--sage-light);
+  }
 
-        button:hover { background-color: #007a2e; }
-    </style>
+  /* ── FIELD CARD ── */
+  .field-card {
+    background: white;
+    border-radius: var(--radius);
+    padding: 28px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(181,201,183,.25);
+    position: relative;
+    overflow: hidden;
+    transition: box-shadow .2s, transform .2s;
+  }
+  .field-card:focus-within {
+    box-shadow: 0 12px 48px rgba(80,120,80,.15);
+    transform: translateY(-1px);
+  }
+  .field-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 4px;
+    border-radius: 4px 0 0 4px;
+  }
+  .field-card:nth-child(1)::before { background: var(--sage); }
+  .field-card:nth-child(2)::before { background: var(--sky-deep); }
+  .field-card:nth-child(3)::before { background: var(--blush-deep); }
+  .field-card:nth-child(4)::before { background: var(--yellow); }
+
+  label.field-label {
+    display: block;
+    font-family: 'Fraunces', serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--charcoal);
+    margin-bottom: 6px;
+  }
+  .field-hint {
+    font-size: .8rem;
+    color: var(--mid);
+    margin-bottom: 18px;
+    line-height: 1.5;
+  }
+  .required-dot {
+    display: inline-block;
+    width: 6px; height: 6px;
+    background: var(--blush-deep);
+    border-radius: 50%;
+    margin-left: 4px;
+    vertical-align: middle;
+  }
+
+  /* Text input */
+  input[type="text"],
+  textarea {
+    width: 100%;
+    border: 1.5px solid var(--sage-light);
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: .95rem;
+    color: var(--charcoal);
+    background: var(--cream);
+    outline: none;
+    transition: border-color .2s, box-shadow .2s;
+    resize: vertical;
+  }
+  input[type="text"]:focus,
+  textarea:focus {
+    border-color: var(--sage);
+    box-shadow: 0 0 0 3px rgba(181,201,183,.25);
+    background: white;
+  }
+  textarea { min-height: 100px; }
+
+  /* NPS scale */
+  .nps-wrapper { display: flex; flex-direction: column; gap: 10px; }
+  .nps-row {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .nps-btn {
+    flex: 1;
+    min-width: 34px;
+    height: 44px;
+    border: 1.5px solid var(--sage-light);
+    border-radius: 10px;
+    background: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    font-size: .9rem;
+    font-weight: 500;
+    color: var(--mid);
+    cursor: pointer;
+    transition: all .18s;
+  }
+  .nps-btn:hover { background: var(--sage-light); color: var(--charcoal); border-color: var(--sage); }
+  .nps-btn.selected { background: var(--sage); color: white; border-color: var(--sage); font-weight: 700; }
+  .nps-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: .72rem;
+    color: var(--mid);
+  }
+
+  /* Radio options */
+  .radio-group { display: flex; flex-direction: column; gap: 10px; }
+  .radio-option {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 13px 16px;
+    border-radius: 12px;
+    border: 1.5px solid var(--sage-light);
+    cursor: pointer;
+    transition: all .18s;
+    background: var(--cream);
+  }
+  .radio-option:hover { border-color: var(--sage); background: var(--sage-light); }
+  .radio-option.selected {
+    border-color: var(--sage);
+    background: white;
+    box-shadow: 0 3px 12px rgba(181,201,183,.4);
+  }
+  .radio-option input { display: none; }
+  .radio-custom {
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    border: 2px solid var(--sage-light);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: border-color .18s;
+  }
+  .radio-option.selected .radio-custom { border-color: var(--sage); }
+  .radio-custom::after {
+    content: '';
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    background: var(--sage);
+    opacity: 0;
+    transition: opacity .18s;
+  }
+  .radio-option.selected .radio-custom::after { opacity: 1; }
+  .radio-emoji { font-size: 1.1rem; }
+  .radio-label { font-size: .92rem; color: var(--charcoal); font-weight: 400; line-height: 1.3; }
+
+  /* Submit */
+  .submit-area { text-align: center; margin-top: 36px; }
+  .btn-submit {
+    background: var(--charcoal);
+    color: white;
+    border: none;
+    border-radius: 14px;
+    padding: 16px 56px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    letter-spacing: .02em;
+    box-shadow: 0 6px 24px rgba(46,46,46,.25);
+    transition: transform .18s, box-shadow .18s, background .18s;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-submit::after {
+    content: '→';
+    margin-left: 10px;
+    transition: margin-left .18s;
+  }
+  .btn-submit:hover {
+    background: #1a1a1a;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 32px rgba(46,46,46,.3);
+  }
+  .btn-submit:hover::after { margin-left: 16px; }
+  .btn-submit:active { transform: translateY(0); }
+
+  .disclaimer {
+    margin-top: 16px;
+    font-size: .75rem;
+    color: var(--mid);
+    line-height: 1.5;
+  }
+
+  /* ── SUCCESS ── */
+  .success-screen {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 24px;
+    min-height: 60vh;
+  }
+  .success-screen.show { display: flex; }
+  .success-icon {
+    width: 80px; height: 80px;
+    background: var(--sage-light);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 36px;
+    margin-bottom: 24px;
+    animation: pop .4s cubic-bezier(.36,.07,.19,.97);
+  }
+  @keyframes pop {
+    0%   { transform: scale(0); opacity: 0; }
+    80%  { transform: scale(1.12); }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  .success-screen h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  .success-screen p { color: var(--mid); font-size: .95rem; line-height: 1.6; }
+
+  /* ── DECORATIVE BLOBS ── */
+  .blob {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(70px);
+    pointer-events: none;
+    opacity: .35;
+    z-index: -1;
+  }
+  .blob1 { width:380px;height:380px;background:var(--sage-light);top:-80px;right:-100px; }
+  .blob2 { width:280px;height:280px;background:var(--blush);bottom:60px;left:-80px; }
+
+  /* ── RESPONSIVE ── */
+  @media(max-width:500px){
+    .screenshots-row { gap: 10px; }
+    .phone-frame { width: 108px; height: 192px; }
+    .phone-frame.center { transform: scale(1.08); }
+    .field-card { padding: 20px 18px; }
+    .nps-btn { height: 38px; font-size: .8rem; }
+  }
+</style>
 </head>
 <body>
 
-<div class="form-container">
-    <div class="image-placeholder">
-        [Imagem do seu App - Loja de Bicicletas]
-    </div>
-    
-    <h2>Sua opinião vale o Ouro!</h2>
-    <p>Você indicaria nosso aplicativo?</p>
+<div class="blob blob1"></div>
+<div class="blob blob2"></div>
 
-    <form id="feedbackForm">
-        <div class="rating-group">
-            <label class="rating-option">
-                <input type="radio" name="indicacao" value="sim" required>
-                <span>👍</span> Sim, com certeza!
-            </label>
-            <label class="rating-option">
-                <input type="radio" name="indicacao" value="nao">
-                <span>👎</span> Não indicaria.
-            </label>
-            <label class="rating-option">
-                <input type="radio" name="indicacao" value="ressalvas">
-                <span>🤔</span> Indicaria, mas com ressalvas.
-            </label>
-            <label class="rating-option">
-                <input type="radio" name="indicacao" value="melhorias">
-                <span>🛠️</span> Indicaria após melhorias.
-            </label>
+<!-- HERO -->
+<header class="hero">
+  <div class="logo-lockup">
+    <div class="logo-icon">🚲</div>
+    <span class="logo-text">Cambi</span>
+  </div>
+  <h1>Como foi sua<br><em>experiência?</em></h1>
+  <p>Sua opinião nos ajuda a melhorar o app e trazer a melhor experiência de compra de bikes.</p>
+</header>
+
+<!-- APP SCREENSHOTS -->
+<div class="screenshots-row">
+  <!-- Tela 1: Home -->
+  <div class="phone-frame">
+    <div class="screen s1">
+      <div class="appbar"><span>🚲</span><strong>Cambi</strong></div>
+      <div class="hero-img">🚴</div>
+      <div class="tag">Novidades</div>
+      <div class="title">Bikes em destaque</div>
+      <div class="cards">
+        <div class="card">
+          <div class="card-img">🚵</div>
+          <div class="card-info"><p>MTB Pro</p><small>R$2.890</small></div>
         </div>
+        <div class="card">
+          <div class="card-img">🚲</div>
+          <div class="card-info"><p>Urbana</p><small>R$1.290</small></div>
+        </div>
+      </div>
+      <div class="nav">
+        <span class="active">🏠</span>
+        <span>🔍</span>
+        <span>🛒</span>
+        <span>👤</span>
+      </div>
+    </div>
+  </div>
 
-        <button type="submit">Enviar Avaliação</button>
-    </form>
+  <!-- Tela 2: Produto (centro / destaque) -->
+  <div class="phone-frame center">
+    <div class="screen s2" style="position:relative">
+      <div class="s2 back">←</div>
+      <div class="prod-img">🚴‍♂️</div>
+      <div class="info">
+        <div class="badge">Mountain Bike</div>
+        <div class="pname">Trail Rider X9</div>
+        <div class="stars">⭐⭐⭐⭐⭐</div>
+        <div class="price">R$ 3.499</div>
+        <div class="desc">Quadro em alumínio leve, 21 velocidades, freios a disco e pneus 29".</div>
+        <div class="btn-add">Adicionar ao carrinho</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tela 3: Carrinho -->
+  <div class="phone-frame">
+    <div class="screen s3">
+      <div class="s3 bar"><strong>🛒 Meu carrinho</strong></div>
+      <div class="items">
+        <div class="item">
+          <div class="item-img">🚴‍♂️</div>
+          <div>
+            <div class="item-name">Trail Rider X9</div>
+            <div class="item-price">R$ 3.499</div>
+          </div>
+          <div class="qty">×1</div>
+        </div>
+        <div class="item">
+          <div class="item-img">🪖</div>
+          <div>
+            <div class="item-name">Capacete Pro</div>
+            <div class="item-price">R$ 299</div>
+          </div>
+          <div class="qty">×1</div>
+        </div>
+      </div>
+      <div class="total"><small>Total</small><strong>R$ 3.798</strong></div>
+      <div class="btn-checkout">Finalizar compra</div>
+    </div>
+  </div>
+</div>
+
+<!-- FORM -->
+<div class="form-wrapper" id="formSection">
+  <div class="section-label">Sua avaliação</div>
+
+  <!-- Q1: Nome -->
+  <div class="field-card">
+    <label class="field-label" for="nome">Informe seu nome <span class="required-dot"></span></label>
+    <p class="field-hint">Como prefere ser chamado(a)?</p>
+    <input type="text" id="nome" name="entry.800242301" placeholder="Ex: Ana Silva" autocomplete="name"/>
+  </div>
+
+  <!-- Q2: NPS -->
+  <div class="field-card">
+    <label class="field-label">Satisfação com o app <span class="required-dot"></span></label>
+    <p class="field-hint">De 0 a 10, qual nota você daria à sua experiência?</p>
+    <div class="nps-wrapper">
+      <div class="nps-row" id="npsRow">
+        <!-- gerado por JS -->
+      </div>
+      <div class="nps-labels">
+        <span>😕 Muito insatisfeito</span>
+        <span>😍 Muito satisfeito</span>
+      </div>
+    </div>
+    <input type="hidden" id="npsValue" name="entry.935698888" value=""/>
+  </div>
+
+  <!-- Q3: Experiência -->
+  <div class="field-card">
+    <label class="field-label" for="experiencia">Conte sua experiência <span class="required-dot"></span></label>
+    <p class="field-hint">O que você mais gostou? O que poderia melhorar?</p>
+    <textarea id="experiencia" name="entry.520946585" placeholder="Escreva aqui sua experiência com o app Cambi..."></textarea>
+  </div>
+
+  <!-- Q4: Indicação -->
+  <div class="field-card">
+    <label class="field-label">Você indicaria o app? <span class="required-dot"></span></label>
+    <p class="field-hint">Sua recomendação faz toda a diferença para a Cambi crescer.</p>
+    <div class="radio-group" id="radioGroup">
+      <label class="radio-option" data-value="Sim">
+        <input type="radio" name="entry.364336551" value="Sim"/>
+        <div class="radio-custom"></div>
+        <span class="radio-emoji">😊</span>
+        <span class="radio-label">Sim, com certeza!</span>
+      </label>
+      <label class="radio-option" data-value="Não indicaria">
+        <input type="radio" name="entry.364336551" value="Não indicaria"/>
+        <div class="radio-custom"></div>
+        <span class="radio-emoji">😕</span>
+        <span class="radio-label">Não indicaria</span>
+      </label>
+      <label class="radio-option" data-value="Indicaria, mas com ressalvas">
+        <input type="radio" name="entry.364336551" value="Indicaria, mas com ressalvas"/>
+        <div class="radio-custom"></div>
+        <span class="radio-emoji">🤔</span>
+        <span class="radio-label">Indicaria, mas com ressalvas</span>
+      </label>
+      <label class="radio-option" data-value="Indicaria depois de implementar mudanças">
+        <input type="radio" name="entry.364336551" value="Indicaria depois de implementar mudanças"/>
+        <div class="radio-custom"></div>
+        <span class="radio-emoji">🛠️</span>
+        <span class="radio-label">Indicaria depois de implementar mudanças</span>
+      </label>
+    </div>
+  </div>
+
+  <!-- SUBMIT -->
+  <div class="submit-area">
+    <button class="btn-submit" id="submitBtn" type="button">Enviar avaliação</button>
+    <p class="disclaimer">Suas respostas são enviadas ao Google Forms da Cambi.<br>Nenhuma senha é coletada.</p>
+  </div>
+</div>
+
+<!-- SUCCESS -->
+<div class="success-screen" id="successScreen">
+  <div class="success-icon">🎉</div>
+  <h2>Obrigado pelo feedback!</h2>
+  <p>Sua avaliação foi enviada com sucesso.<br>Ela vai nos ajudar a fazer a Cambi ainda melhor para você.</p>
 </div>
 
 <script>
-    document.getElementById('feedbackForm').addEventListener('submit', function(e) {
-        e.preventDefault();
-        alert('Obrigado pelo seu feedback! Vamos usar seus dados para melhorar a experiência.');
-    });
-</script>
+  // ── NPS Buttons ──────────────────────────────
+  const npsRow = document.getElementById('npsRow');
+  const npsInput = document.getElementById('npsValue');
+  let selectedNps = null;
 
+  for (let i = 0; i <= 10; i++) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'nps-btn';
+    btn.textContent = i;
+    btn.dataset.value = i;
+    btn.addEventListener('click', () => {
+      selectedNps = i;
+      npsInput.value = i;
+      document.querySelectorAll('.nps-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+    });
+    npsRow.appendChild(btn);
+  }
+
+  // ── Radio options ─────────────────────────────
+  document.querySelectorAll('.radio-option').forEach(opt => {
+    opt.addEventListener('click', () => {
+      document.querySelectorAll('.radio-option').forEach(o => o.classList.remove('selected'));
+      opt.classList.add('selected');
+      opt.querySelector('input').checked = true;
+    });
+  });
+
+  // ── Submit ────────────────────────────────────
+  document.getElementById('submitBtn').addEventListener('click', () => {
+    const nome = document.getElementById('nome').value.trim();
+    const nps  = npsInput.value;
+    const exp  = document.getElementById('experiencia').value.trim();
+    const ind  = document.querySelector('input[name="entry.364336551"]:checked');
+
+    if (!nome) { alert('Por favor, informe seu nome.'); return; }
+    if (nps === '') { alert('Por favor, selecione uma nota de satisfação.'); return; }
+    if (!exp)  { alert('Por favor, escreva sobre sua experiência.'); return; }
+    if (!ind)  { alert('Por favor, selecione se indicaria o app.'); return; }
+
+    // Build Google Forms URL
+    const base = 'https://docs.google.com/forms/d/e/1FAIpQLSez36Wg__DDx-PcXLEDDBY1X-3cqD1WeBSQtA-XnzZ5WAWaxg/formResponse';
+    const params = new URLSearchParams({
+      'entry.800242301': nome,
+      'entry.935698888': nps,
+      'entry.520946585': exp,
+      'entry.364336551': ind.value,
+    });
+
+    // Submit via hidden iframe to avoid CORS redirect
+    const iframe = document.createElement('iframe');
+    iframe.name = 'hidden_iframe';
+    iframe.style.display = 'none';
+    document.body.appendChild(iframe);
+
+    const form = document.createElement('form');
+    form.method = 'POST';
+    form.action = base;
+    form.target = 'hidden_iframe';
+
+    params.forEach((v, k) => {
+      const input = document.createElement('input');
+      input.type = 'hidden';
+      input.name = k;
+      input.value = v;
+      form.appendChild(input);
+    });
+
+    document.body.appendChild(form);
+    form.submit();
+
+    // Show success after brief delay
+    setTimeout(() => {
+      document.getElementById('formSection').style.display = 'none';
+      const s = document.getElementById('successScreen');
+      s.classList.add('show');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }, 600);
+  });
+</script>
 </body>
 </html>
+
